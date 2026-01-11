@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capy Launcher</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; text-align: center; margin: 0; }
+        .container { padding: 20px; }
+        
+        /* Hiệu ứng Aura theo Rank */
+        .aura {
+            width: 200px; height: 200px; border-radius: 50%; margin: 50px auto;
+            position: relative; transition: 0.5s;
+        }
+        .rank-baby .aura { border: 2px dashed #444; } /* Tơi tả */
+        .rank-hustler .aura { border: 5px solid #00f; box-shadow: 0 0 20px #00f; animation: rotate 5s infinite linear; }
+        .rank-zenith .aura { border: 8px double #ffd700; box-shadow: 0 0 50px #ffd700; background: radial-gradient(circle, #0044ff55, transparent); }
+
+        .capy-img { width: 120px; margin-top: 40px; }
+        
+        .status-bar { background: #222; padding: 10px; border-radius: 10px; margin: 20px; }
+        .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 20px; }
+        button { padding: 15px; border: none; border-radius: 5px; background: #444; color: #fff; font-weight: bold; }
+        
+        @keyframes rotate { from {transform: rotate(0deg);} to {transform: rotate(360deg);} }
+        .bankrupt { filter: grayscale(1); opacity: 0.5; } /* Hiệu ứng phá sản */
+    </style>
+</head>
+<body class="rank-zenith"> <div class="container" id="main-app">
+        <h2 id="user-rank">RANK: ZENITH</h2>
+        <div id="status-tag" style="color: red; display: none;">⚠️ ĐANG PHÁ SẢN</div>
+
+        <div class="aura">
+            <img src="https://via.placeholder.com/120?text=CAPY" class="capy-img" alt="Capy">
+        </div>
+
+        <div class="status-bar">
+            <div>Tài sản: <span id="balance">$25,000</span></div>
+            <div style="font-size: 12px; color: #aaa;">Hạn dùng: 365 ngày</div>
+        </div>
+
+        <div class="btn-group">
+            <button onclick="boost()">⚡ BOOST</button>
+            <button onclick="clean()">🧹 CLEAN</button>
+            <button onclick="market()">🏛️ MARKET</button>
+            <button onclick="trade()">💹 TRADE</button>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function boost() { alert("Đã kích hoạt Network Booster!"); }
+        function clean() { alert("Hệ thống đã được dọn dẹp!"); }
+        
+        // Logic check phá sản (ví dụ)
+        let assets = 25000;
+        if (assets < 2000) { // 10% của Zenith
+            document.body.classList.add('bankrupt');
+            document.getElementById('status-tag').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
